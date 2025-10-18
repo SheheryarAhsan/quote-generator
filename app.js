@@ -3,12 +3,26 @@ const quoteText = document.getElementById("quote");
 const authorText = document.getElementById("author");
 const copyBtn = document.getElementById("copy-button");
 const newQuoteBtn = document.getElementById("new-quote-button");
+const loader = document.getElementById("loader");
 
 let quoteList = [];
 let quote = "";
 
+// Show Loading
+function loading() {
+    loader.hidden = false;
+    quoteContainer.hidden = true;
+}
+
+// Hide Loading
+function complete() {
+    loader.hidden = true;
+    quoteContainer.hidden = false;
+}
+
 // Selecting a new quote
 function newQuote() {
+    loading();
     // Picking a random quote from the array
     quote = quoteList[Math.floor(Math.random() * quoteList.length)];
     quoteText.innerText = quote.text;
@@ -24,10 +38,12 @@ function newQuote() {
     } else {
         quoteText.classList.remove("long-quote");
     }
+    complete();
 }
 
 // Getting quotes from API
 async function getAPIQuotes() {
+    loading();
     const apiURL = "https://jacintodesign.github.io/quotes-api/data/quotes.json"
     try {
         const reponse = await fetch(apiURL);
